@@ -1,0 +1,24 @@
+{
+    "age_tiers": [
+        {
+            "name": "very_new",
+            "max_days": 7
+        },
+        {
+            "name": "new",
+            "max_days": 30
+        },
+        {
+            "name": "recent",
+            "max_days": 365
+        },
+        {
+            "name": "established",
+            "max_days": null
+        }
+    ],
+    "cache_settings": {
+        "rdap_cache_hours": 6,
+        "bootstrap_cache_days": 7
+    }
+}
