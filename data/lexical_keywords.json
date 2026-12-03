@@ -1,0 +1,59 @@
+{
+    "keyword_categories": {
+        "authentication": [
+            "login",
+            "signin",
+            "password",
+            "authenticate"
+        ],
+        "verification": [
+            "verify",
+            "verification",
+            "confirm",
+            "validate"
+        ],
+        "financial": [
+            "banking",
+            "payment",
+            "wallet",
+            "transaction",
+            "refund"
+        ],
+        "urgency": [
+            "suspend",
+            "expired",
+            "blocked",
+            "urgent",
+            "limited"
+        ],
+        "indian_context": [
+            "aadhaar",
+            "pan",
+            "upi",
+            "kyc",
+            "challan",
+            "netbanking"
+        ]
+    },
+
+    "url_shorteners": [
+        "bit.ly",
+        "tinyurl.com",
+        "t.co",
+        "is.gd",
+        "cutt.ly",
+        "rebrand.ly",
+        "shorturl.at",
+        "ow.ly",
+        "buff.ly"
+    ],
+
+    "thresholds": {
+        "long_url": 150,
+        "long_hostname": 50,
+        "multiple_hyphens": 2,
+        "multiple_digits": 3,
+        "deep_subdomains": 3,
+        "long_query": 100
+    }
+}
