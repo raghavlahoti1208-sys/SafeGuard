@@ -1,0 +1,120 @@
+[
+  {
+    "name": "State Bank of India",
+    "aliases": ["sbi", "statebankofindia"],
+    "official_domains": [
+      "bank.sbi",
+      "onlinesbi.sbi",
+      "onlinesbi.com"
+    ],
+    "related_domains": [
+      "sbicard.com"
+    ],
+    "category": "banking"
+  },
+  {
+    "name": "HDFC Bank",
+    "aliases": ["hdfc", "hdfcbank"],
+    "official_domains": [
+      "hdfcbank.com"
+    ],
+    "related_domains": [],
+    "category": "banking"
+  },
+  {
+    "name": "ICICI Bank",
+    "aliases": ["icici", "icicibank"],
+    "official_domains": [
+      "icicibank.com"
+    ],
+    "related_domains": [],
+    "category": "banking"
+  },
+  {
+    "name": "Axis Bank",
+    "aliases": ["axis", "axisbank"],
+    "official_domains": [
+      "axisbank.com"
+    ],
+    "related_domains": [],
+    "category": "banking"
+  },
+  {
+    "name": "Punjab National Bank",
+    "aliases": ["pnb", "punjabnationalbank"],
+    "official_domains": [
+      "pnbindia.in"
+    ],
+    "related_domains": [],
+    "category": "banking"
+  },
+  {
+    "name": "Google",
+    "aliases": ["google"],
+    "official_domains": [
+      "google.com",
+      "google.co.in"
+    ],
+    "related_domains": [
+      "youtube.com"
+    ],
+    "category": "technology"
+  },
+  {
+    "name": "Amazon",
+    "aliases": ["amazon"],
+    "official_domains": [
+      "amazon.in",
+      "amazon.com"
+    ],
+    "related_domains": [
+      "amazonaws.com"
+    ],
+    "category": "e-commerce"
+  },
+  {
+    "name": "Microsoft",
+    "aliases": ["microsoft"],
+    "official_domains": [
+      "microsoft.com"
+    ],
+    "related_domains": [],
+    "category": "technology"
+  },
+  {
+    "name": "Apple",
+    "aliases": ["apple"],
+    "official_domains": [
+      "apple.com"
+    ],
+    "related_domains": [],
+    "category": "technology"
+  },
+  {
+    "name": "Flipkart",
+    "aliases": ["flipkart"],
+    "official_domains": [
+      "flipkart.com"
+    ],
+    "related_domains": [],
+    "category": "e-commerce"
+  },
+  {
+    "name": "Paytm",
+    "aliases": ["paytm"],
+    "official_domains": [
+      "paytm.com"
+    ],
+    "related_domains": [],
+    "category": "payments"
+  },
+  {
+    "name": "PhonePe",
+    "aliases": ["phonepe"],
+    "official_domains": [
+      "phonepe.com"
+    ],
+    "related_domains": [],
+    "category": "payments"
+  }
+]
