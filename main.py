@@ -4,6 +4,10 @@ import json
 from scanners.lexical_analyzer import scan_url
 from scanners.domain_analyzer import analyze_domain
 from scanners.brand_detector import analyze_brand
+from scanners.tls_analyzer import (
+    analyze_tls,
+    lookup_certificate_transparency
+)
 
 
 def print_section(title):
@@ -13,7 +17,14 @@ def print_section(title):
 
 
 def print_json(data):
-    print(json.dumps(data, indent=4, default=str, ensure_ascii=False))
+    print(
+        json.dumps(
+            data,
+            indent=4,
+            default=str,
+            ensure_ascii=False
+        )
+    )
 
 
 def main():
@@ -25,7 +36,7 @@ def main():
     parser.add_argument(
         "--offline",
         action="store_true",
-        help="Run domain analysis without network requests"
+        help="Run analysis without network requests"
     )
 
     args = parser.parse_args()
@@ -56,11 +67,9 @@ def main():
         return
 
     print_section("URL PARSING AND NORMALIZATION")
-
     print_json(parsed)
 
     print_section("LEXICAL ANALYSIS")
-
     print_json(lexical)
 
     # --------------------------------------------------
@@ -68,6 +77,8 @@ def main():
     # --------------------------------------------------
 
     print_section("DNS / RDAP DOMAIN ANALYSIS")
+
+    domain_result = None
 
     try:
         domain_result = analyze_domain(
@@ -88,11 +99,54 @@ def main():
 
     try:
         brand_result = analyze_brand(parsed)
-
         print_json(brand_result)
 
     except (ValueError, TypeError, KeyError) as error:
         print(f"[!] Brand analysis could not be completed: {error}")
+
+    # --------------------------------------------------
+    # STAGE 5: TLS / SSL CERTIFICATE ANALYSIS
+    # --------------------------------------------------
+
+    print_section("TLS / SSL CERTIFICATE ANALYSIS")
+
+    if args.offline:
+        print("[INFO] TLS analysis skipped in offline mode.")
+
+    elif domain_result is None:
+        print("[!] TLS analysis skipped because Day 3 domain analysis failed.")
+
+    else:
+        try:
+            tls_result = analyze_tls(
+                parsed,
+                domain_result
+            )
+
+            print_json(tls_result)
+
+        except Exception as error:
+            print(f"[!] TLS analysis could not be completed: {error}")
+
+    # --------------------------------------------------
+    # STAGE 5: CERTIFICATE TRANSPARENCY
+    # --------------------------------------------------
+
+    print_section("CERTIFICATE TRANSPARENCY ANALYSIS")
+
+    if args.offline:
+        print("[INFO] CT lookup skipped in offline mode.")
+
+    else:
+        try:
+            ct_result = lookup_certificate_transparency(
+                parsed.get("hostname")
+            )
+
+            print_json(ct_result)
+
+        except Exception as error:
+            print(f"[!] CT lookup could not be completed: {error}")
 
     # --------------------------------------------------
     # FINAL MESSAGE
