@@ -1,0 +1,145 @@
+{
+    "scoring_version": "1.0.0",
+    "categories": {
+        "lexical": 20,
+        "domain": 20,
+        "brand": 30,
+        "tls": 15,
+        "transport": 15
+    },
+    "signals": {
+        "long_url": {
+            "weight": 1,
+            "category": "lexical",
+            "strong": false
+        },
+        "long_hostname": {
+            "weight": 2,
+            "category": "lexical",
+            "strong": false
+        },
+        "multiple_hyphens": {
+            "weight": 2,
+            "category": "lexical",
+            "strong": false
+        },
+        "multiple_digits": {
+            "weight": 2,
+            "category": "lexical",
+            "strong": false
+        },
+        "deep_subdomains": {
+            "weight": 3,
+            "category": "lexical",
+            "strong": false
+        },
+        "ip_address_host": {
+            "weight": 15,
+            "category": "lexical",
+            "strong": true
+        },
+        "userinfo_present": {
+            "weight": 12,
+            "category": "lexical",
+            "strong": true
+        },
+        "punycode_present": {
+            "weight": 4,
+            "category": "lexical",
+            "strong": false
+        },
+        "url_shortener": {
+            "weight": 3,
+            "category": "lexical",
+            "strong": false
+        },
+        "suspicious_keywords": {
+            "weight": 4,
+            "category": "lexical",
+            "strong": false
+        },
+        "long_query": {
+            "weight": 1,
+            "category": "lexical",
+            "strong": false
+        },
+        "percent_encoding": {
+            "weight": 2,
+            "category": "lexical",
+            "strong": false
+        },
+        "double_encoding": {
+            "weight": 5,
+            "category": "lexical",
+            "strong": true
+        },
+        "domain_registered_under_7_days": {
+            "weight": 12,
+            "category": "domain",
+            "strong": false,
+            "exclusive_group": "domain_age"
+        },
+        "domain_registered_under_30_days": {
+            "weight": 7,
+            "category": "domain",
+            "strong": false,
+            "exclusive_group": "domain_age"
+        },
+        "recent_domain_registration": {
+            "weight": 7,
+            "category": "domain",
+            "strong": false,
+            "exclusive_group": "domain_age"
+        },
+        "non_global_ip_address": {
+            "weight": 15,
+            "category": "domain",
+            "strong": true
+        },
+        "possible_brand_impersonation": {
+            "weight": 20,
+            "category": "brand",
+            "strong": true
+        },
+        "certificate_expired": {
+            "weight": 5,
+            "category": "tls",
+            "strong": false,
+            "exclusive_group": "certificate_problem"
+        },
+        "self_signed_certificate": {
+            "weight": 5,
+            "category": "tls",
+            "strong": false,
+            "exclusive_group": "certificate_problem"
+        },
+        "hostname_mismatch": {
+            "weight": 10,
+            "category": "tls",
+            "strong": true,
+            "exclusive_group": "certificate_problem"
+        },
+        "certificate_untrusted": {
+            "weight": 5,
+            "category": "tls",
+            "strong": false,
+            "exclusive_group": "certificate_problem"
+        },
+        "tls_connection_successful": {
+            "weight": 0,
+            "category": "tls",
+            "strong": false
+        },
+        "incomplete_or_untrusted_chain": {
+            "weight": 3,
+            "category": "tls",
+            "strong": false,
+            "exclusive_group": "certificate_problem"
+        },
+        "http_credential_lure": {
+            "weight": 4,
+            "category": "transport",
+            "strong": false
+        }
+    }
+}
