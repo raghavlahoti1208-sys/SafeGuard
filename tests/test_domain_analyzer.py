@@ -356,3 +356,9 @@ def test_shared_hosting_skips_rdap(monkeypatch):
     assert result["rdap"]["status"] == (
         "not_applicable_shared_hosting"
     )
+
+def test_private_ip_generates_non_global_ip_signal():
+    result = analyze_domain({"hostname": "192.168.1.1"})
+    assert result["is_ip"] is True
+    assert result["dns"]["ip_analysis"][0]["is_private"] is True
+    assert any(signal["name"] == "non_global_ip_address" for signal in result["signals"])

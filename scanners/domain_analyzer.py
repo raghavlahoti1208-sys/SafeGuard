@@ -888,32 +888,41 @@ def analyze_domain(parsed_url, offline=False):
 
     if domain_info["is_ip"]:
 
+        ip = ipaddress.ip_address(hostname)
+        ip_evidence = {
+            "address": hostname,
+            "is_private": ip.is_private,
+            "is_loopback": ip.is_loopback,
+            "is_reserved": ip.is_reserved,
+            "is_global": ip.is_global,
+        }
+        ip_signals = []
+        if not ip.is_global:
+            ip_signals.append({
+                "name": "non_global_ip_address",
+                "evidence": ip_evidence,
+                "weight": None,
+            })
+
         return {
-
             "hostname": hostname,
-
             "registered_domain": None,
-
+            "is_ip": True,
+            "is_private_suffix": False,
             "dns": {
                 "records": {},
                 "statuses": {},
                 "resolver_used": [],
-                "ip_analysis": []
+                "ip_analysis": [ip_evidence],
             },
-
             "rdap": {
                 "status": "not_applicable",
-                "information": None
+                "information": None,
             },
-
             "domain_age_days": None,
-
             "domain_age_tier": "unavailable",
-
             "age_meaningful": False,
-
-            "signals": []
-
+            "signals": ip_signals,
         }
 
     if not registered_domain:

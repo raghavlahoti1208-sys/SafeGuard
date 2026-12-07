@@ -175,7 +175,7 @@ def analyze_path_and_query(parsed, signals, features):
     query = parsed["query"]
 
     # Combine path and query only for keyword analysis.
-    searchable_text = unquote(path + "?" + query).lower()
+    searchable_text = unquote(parsed["hostname"] + "/" + path + "?" + query).lower()
 
     # Keyword detection
     matched_keywords = {}

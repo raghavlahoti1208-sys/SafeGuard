@@ -395,39 +395,40 @@ def analyze_brand(url_or_parsed):
 
     domain_label, reg_domain = registered_domain(ascii_hostname)
 
-    if not reg_domain:
-        return {
-            "hostname": hostname,
-            "status": "unable_to_extract_registered_domain",
-            "matches": [],
-            "no_brand_detected": True
-        }
+    labels = ascii_hostname.split(".")
+
+    # Brand inspection should still work for syntactically valid hosts
+    # using an unknown/private test suffix (for example .example).
+    # Without a recognised public suffix, inspect the penultimate label
+    # as the likely registrable label, but do not claim a registered domain.
+    if not domain_label:
+        domain_label = labels[-2] if len(labels) >= 2 else labels[0]
 
     brands = load_brands()
     validate_brand_database(brands)
 
-    # Official and related domains are checked by exact registered-domain
-    # equality. Never use endswith() for this decision.
-    for brand in brands:
-        allowed_domains = {
-            normalize_domain(domain)
-            for domain in (
-                brand.get("official_domains", [])
-                + brand.get("related_domains", [])
-            )
-        }
-
-        if reg_domain in allowed_domains:
-            return {
-                "hostname": hostname,
-                "registered_domain": reg_domain,
-                "status": "allowlisted_domain_match",
-                "matches": [],
-                "allowlisted_brand": brand["name"],
-                "no_brand_detected": False
+    # Official and related domains are checked only when a registered
+    # domain can be established, and by exact equality.
+    if reg_domain:
+        for brand in brands:
+            allowed_domains = {
+                normalize_domain(domain)
+                for domain in (
+                    brand.get("official_domains", [])
+                    + brand.get("related_domains", [])
+                )
             }
 
-    labels = ascii_hostname.split(".")
+            if reg_domain in allowed_domains:
+                return {
+                    "hostname": hostname,
+                    "registered_domain": reg_domain,
+                    "status": "allowlisted_domain_match",
+                    "matches": [],
+                    "allowlisted_brand": brand["name"],
+                    "no_brand_detected": False
+                }
+
     unicode_labels = unicode_hostname.split(".")
 
     candidates = []

@@ -39,7 +39,7 @@
             "strong": true
         },
         "userinfo_present": {
-            "weight": 12,
+            "weight": 15,
             "category": "lexical",
             "strong": true
         },
@@ -69,7 +69,7 @@
             "strong": false
         },
         "double_encoding": {
-            "weight": 5,
+            "weight": 10,
             "category": "lexical",
             "strong": true
         },
@@ -102,25 +102,25 @@
             "strong": true
         },
         "certificate_expired": {
-            "weight": 5,
+            "weight": 10,
             "category": "tls",
             "strong": false,
             "exclusive_group": "certificate_problem"
         },
         "self_signed_certificate": {
-            "weight": 5,
+            "weight": 10,
             "category": "tls",
             "strong": false,
             "exclusive_group": "certificate_problem"
         },
         "hostname_mismatch": {
-            "weight": 10,
+            "weight": 15,
             "category": "tls",
             "strong": true,
             "exclusive_group": "certificate_problem"
         },
         "certificate_untrusted": {
-            "weight": 5,
+            "weight": 8,
             "category": "tls",
             "strong": false,
             "exclusive_group": "certificate_problem"
@@ -131,7 +131,7 @@
             "strong": false
         },
         "incomplete_or_untrusted_chain": {
-            "weight": 3,
+            "weight": 10,
             "category": "tls",
             "strong": false,
             "exclusive_group": "certificate_problem"
@@ -140,6 +140,28 @@
             "weight": 4,
             "category": "transport",
             "strong": false
+        },
+        "credential_lure": {
+            "weight": 10,
+            "category": "lexical",
+            "strong": false
+        },
+        "no_https_offered": {
+            "weight": 0,
+            "category": "tls",
+            "strong": false
+        },
+        "certificate_not_yet_valid": {
+            "weight": 5,
+            "category": "tls",
+            "strong": false,
+            "exclusive_group": "certificate_problem"
+        },
+        "certificate_verification_failed": {
+            "weight": 5,
+            "category": "tls",
+            "strong": false,
+            "exclusive_group": "certificate_problem"
         }
     }
 }

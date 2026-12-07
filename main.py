@@ -332,7 +332,9 @@ def main():
         print("                 URL ANALYSIS TOOL")
         print("=" * 64)
 
-    url = input("\nEnter URL to analyse: ").strip()
+    if args.json:
+        print("Enter URL to analyse: ", end="", file=sys.stderr, flush=True)
+    url = input().strip() if args.json else input("\nEnter URL to analyse: ").strip()
 
     if not url:
 
@@ -362,7 +364,13 @@ def main():
 
             print_json({
                 "status": "error",
-                "error": str(error)
+                "classification": "Inconclusive",
+                "risk_score": None,
+                "error": str(error),
+                "recommended_action": (
+                    "The URL could not be analysed. Do not treat this "
+                    "result as evidence that the URL is safe."
+                )
             })
 
         else:

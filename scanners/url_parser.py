@@ -142,6 +142,12 @@ def parse_url(raw_url):
     # Step 6: Normalize hostname.
     ascii_hostname, ip_address = normalize_hostname(hostname)
 
+    # SafeGuard analyses public web URLs. A single-label hostname such as
+    # "not-a-valid-url" has no public domain boundary and must not receive
+    # a reassuring risk verdict.
+    if ip_address is None and "." not in ascii_hostname:
+        raise ValueError("Invalid public hostname: expected a domain name.")
+
     # Step 7: Extract domain information.
     if ip_address is not None:
 
