@@ -59,7 +59,7 @@ A low-risk result does not guarantee that a website is safe.
 
 Clone the repository:
 
-    git clone <YOUR_GITHUB_REPOSITORY_URL>
+    git clone https://github.com/raghavlahoti1208-sys/SafeGuard.git
     cd SafeGuard
 
 Create a virtual environment:
@@ -88,7 +88,7 @@ SafeGuard displays the analysis results and final risk assessment in the termina
 
 Run the complete test suite:
 
-    pytest -q
+    python -m pytest -q
 
 ## Dataset Evaluation
 
@@ -121,6 +121,7 @@ The recorded evaluation contained 30 URLs:
 | Precision | 100% |
 | Recall | 100% |
 | F1 score | 100% |
+| False positive rate | 0% |
 
 These metrics apply only to the 27 evaluable examples in this small, manually curated dataset. They do not represent guaranteed real-world accuracy.
 
