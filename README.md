@@ -2,6 +2,10 @@
 
 A Python-based terminal URL analysis tool that evaluates suspicious URLs using multiple security indicators.
 
+## Terminal Demo
+
+![SafeGuard terminal demonstration](docs/images/terminal-demo.png)
+
 ## Features
 
 - URL parsing and normalization
