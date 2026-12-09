@@ -181,44 +181,6 @@ def run_analysis(url, offline=False):
 
 def print_terminal_report(results):
 
-    print_section("URL PARSING AND NORMALIZATION")
-    print_json(results["parsed"])
-
-    print_section("LEXICAL ANALYSIS")
-    print_json(results["lexical"])
-
-    print_section("DNS / RDAP DOMAIN ANALYSIS")
-
-    print_json(
-        results["domain"]
-        if results["domain"] is not None
-        else {
-            "status": "failed",
-            "error": results["module_errors"].get(
-                "domain_error"
-            )
-        }
-    )
-
-    print_section("BRAND / TYPOSQUATTING ANALYSIS")
-
-    print_json(
-        results["brand"]
-        if results["brand"] is not None
-        else {
-            "status": "failed",
-            "error": results["module_errors"].get(
-                "brand_error"
-            )
-        }
-    )
-
-    print_section("TLS / SSL CERTIFICATE ANALYSIS")
-    print_json(results["tls"])
-
-    print_section("CERTIFICATE TRANSPARENCY ANALYSIS")
-    print_json(results["ct"])
-
     report = results["assessment"]
 
     print_section("SAFEGUARD FINAL REPORT")

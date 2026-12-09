@@ -4,3 +4,44 @@ __pycache__/
 .pytest_cache/
 .env
 .cache/
+# Python cache and test artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+
+# Local environment and temporary files
+.env
+.cache/
+*.zip
+.DS_Store
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+
+# Temporary files
+.env
+.cache/
+*.zip
+.DS_Store
+
+# Generated and temporary files
+*.zip
+*.pyc
+__pycache__/
+.pytest_cache/
+.venv/
+.env
